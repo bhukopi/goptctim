@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Analytics – Калькуляторы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0c1f 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .navbar {
+            background: rgba(15, 25, 35, 0.95);
+            border-radius: 15px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 30px;
+            border: 1px solid #ff4655;
+        }
+        .navbar a {
+            color: #ff4655;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+        .card {
+            background: rgba(20, 25, 40, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 70, 85, 0.3);
+        }
+        h1, h2 {
+            color: #ff4655;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            padding: 8px 12px;
+            background: #2a2a3e;
+            border: 1px solid #ff4655;
+            border-radius: 6px;
+            color: white;
+            width: 250px;
+        }
+        button {
+            background: #ff4655;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #ff6b6b;
+        }
+        .result {
+            background: #ff4655;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-top: 1px solid #ff4655;
+        }
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="navbar">
+        <a href="index.html">🏠 Главная</a>
+        <a href="formulas.html">📊 Калькуляторы</a>
+    </div>
+
+    <div class="card">
+        <h1>📊 Калькуляторы Valorant</h1>
+        <p>Введите свои показатели и получите расчёт</p>
+    </div>
+
+    <div class="grid">
+        <!-- Калькулятор KDA -->
+        <div class="card">
+            <h2>⚔️ KDA + Участие</h2>
+            <div class="form-group">
+                <label>Убийства (Kills)</label>
+                <input type="number" id="kills" placeholder="например 25">
+            </div>
+            <div class="form-group">
+                <label>Смерти (Deaths)</label>
+                <input type="number" id="deaths" placeholder="например 12">
+            </div>
+            <div class="form-group">
+                <label>Помощь (Assists)</label>
+                <input type="number" id="assists" placeholder="например 8">
+            </div>
+            <button onclick="calcKDA()">Рассчитать KDA</button>
+            <div id="kdaResult" class="result" style="display: none;"></div>
+        </div>
+
+        <!-- Калькулятор HS% -->
+        <div class="card">
+            <h2>🎯 HS% (процент в голову)</h2>
+            <div class="form-group">
+                <label>Попадания в голову (Headshots)</label>
+                <input type="number" id="headshots" placeholder="например 45">
+            </div>
+            <div class="form-group">
+                <label>Всего убийств (Kills)</label>
+                <input type="number" id="killsHS" placeholder="например 120">
+            </div>
+            <button onclick="calcHS()">Рассчитать HS%</button>
+            <div id="hsResult" class="result" style="display: none;"></div>
+        </div>
+
+        <!-- Калькулятор ACS (с тремя полями урона) -->
+        <div class="card">
+            <h2>📈 ACS (Average Combat Score)</h2>
+            <div class="form-group">
+                <label>Убийства (Kills)</label>
+                <input type="number" id="acsKills" placeholder="например 20">
+            </div>
+            <div class="form-group">
+                <label>Смерти (Deaths)</label>
+                <input type="number" id="acsDeaths" placeholder="например 15">
+            </div>
+            <div class="form-group">
+                <label>Помощь (Assists)</label>
+                <input type="number" id="acsAssists" placeholder="например 10">
+            </div>
+            <div class="form-group">
+                <label>Урон от Vandal</label>
+                <input type="number" id="dmgVandal" placeholder="0">
+            </div>
+            <div class="form-group">
+                <label>Урон от Phantom</label>
+                <input type="number" id="dmgPhantom" placeholder="0">
+            </div>
+            <div class="form-group">
+                <label>Урон от Operator</label>
+                <input type="number" id="dmgOperator" placeholder="0">
+            </div>
+            <div class="form-group">
+                <label>Количество раундов</label>
+                <input type="number" id="rounds" placeholder="например 24" value="1">
+            </div>
+            <button onclick="calcACS()">Рассчитать ACS</button>
+            <div id="acsResult" class="result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2025 Valorant Analytics – все расчёты на JavaScript</p>
+    </div>
+</div>
+
+<script>
+    function calcKDA() {
+        let kills = parseFloat(document.getElementById('kills').value) || 0;
+        let deaths = parseFloat(document.getElementById('deaths').value) || 1;
+        let assists = parseFloat(document.getElementById('assists').value) || 0;
+        
+        let kd = kills / deaths;
+        let total = kills + deaths + assists;
+        let participation = total > 0 ? ((kills + assists) / total) * 100 : 0;
+        
+        let resultDiv = document.getElementById('kdaResult');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `⚔️ K/D = ${kd.toFixed(2)} | Участие = ${participation.toFixed(1)}%`;
+    }
+    
+    function calcHS() {
+        let headshots = parseFloat(document.getElementById('headshots').value) || 0;
+        let kills = parseFloat(document.getElementById('killsHS').value) || 1;
+        let hsPercent = (headshots / kills) * 100;
+        
+        let resultDiv = document.getElementById('hsResult');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `🎯 HS% = ${hsPercent.toFixed(1)}%`;
+    }
+    
+    function calcACS() {
+        let kills = parseFloat(document.getElementById('acsKills').value) || 0;
+        let deaths = parseFloat(document.getElementById('acsDeaths').value) || 0;
+        let assists = parseFloat(document.getElementById('acsAssists').value) || 0;
+        let dmgVandal = parseFloat(document.getElementById('dmgVandal').value) || 0;
+        let dmgPhantom = parseFloat(document.getElementById('dmgPhantom').value) || 0;
+        let dmgOperator = parseFloat(document.getElementById('dmgOperator').value) || 0;
+        let rounds = parseFloat(document.getElementById('rounds').value) || 1;
+        
+        let totalDamage = dmgVandal + dmgPhantom + dmgOperator;
+        let acs = (kills * 1.5) + (assists * 0.5) + (totalDamage / 300) - (deaths * 0.5);
+        let acsPerRound = acs / rounds;
+        
+        let resultDiv = document.getElementById('acsResult');
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = `📊 Урон: Vandal=${dmgVandal}, Phantom=${dmgPhantom}, Operator=${dmgOperator}<br>📈 ACS = ${acsPerRound.toFixed(1)}`;
+    }
+</script>
+</body>
+</html>

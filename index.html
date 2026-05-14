@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Analytics – 2026 (27 агентов)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #0f0c1f 0%, #1a1a2e 100%); color: #e0e0e0; padding: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .navbar { background: rgba(15, 25, 35, 0.95); border-radius: 15px; padding: 15px 25px; margin-bottom: 30px; display: flex; gap: 30px; border: 1px solid #ff4655; }
+        .navbar a { color: #ff4655; text-decoration: none; font-weight: bold; font-size: 1.1rem; }
+        .navbar a:hover { text-decoration: underline; }
+        .card { background: rgba(20, 25, 40, 0.9); border-radius: 15px; padding: 25px; margin-bottom: 25px; border: 1px solid rgba(255, 70, 85, 0.3); overflow-x: auto; }
+        h1, h2 { color: #ff4655; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ff4655; font-size: 0.9rem; }
+        th { color: #ff4655; }
+        .footer { text-align: center; padding: 20px; margin-top: 20px; border-top: 1px solid #ff4655; }
+        .note { font-size: 0.8rem; margin-top: 10px; color: #aaa; }
+        @media (max-width: 768px) { th, td { padding: 6px; font-size: 0.75rem; } .navbar { flex-direction: column; gap: 15px; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="navbar">
+        <a href="index.html">🏠 Главная</a>
+        <a href="formulas.html">📊 Калькуляторы</a>
+    </div>
+
+    <div class="card">
+        <h1>🎯 VALORANT ANALYTICS — 2026</h1>
+        <p>27 агентов (все официальные на май 2026). Оружие с уроном в голову/тело/ноги.</p>
+    </div>
+
+    <!-- ТАБЛИЦА АГЕНТОВ -->
+    <div class="card">
+        <h2>🎭 Все агенты Valorant (май 2026)</h2>
+        <table>
+            <thead><tr><th>Агент</th><th>Роль</th><th>Сложность</th></tr></thead>
+            <tbody>
+                <tr><td>Jett</td><td>Дуэлист</td><td>Средняя</td></tr>
+                <tr><td>Phoenix</td><td>Дуэлист</td><td>Начальная</td></tr>
+                <tr><td>Reyna</td><td>Дуэлист</td><td>Средняя</td></tr>
+                <tr><td>Raze</td><td>Дуэлист</td><td>Средняя</td></tr>
+                <tr><td>Neon</td><td>Дуэлист</td><td>Сложная</td></tr>
+                <tr><td>Yoru</td><td>Дуэлист</td><td>Сложная</td></tr>
+                <tr><td>Iso</td><td>Дуэлист</td><td>Средняя</td></tr>
+                <tr><td>Waylay</td><td>Дуэлист</td><td>Средняя</td></tr>
+                <tr><td>Sage</td><td>Страж</td><td>Начальная</td></tr>
+                <tr><td>Cypher</td><td>Страж</td><td>Сложная</td></tr>
+                <tr><td>Killjoy</td><td>Страж</td><td>Средняя</td></tr>
+                <tr><td>Chamber</td><td>Страж</td><td>Средняя</td></tr>
+                <tr><td>Deadlock</td><td>Страж</td><td>Средняя</td></tr>
+                <tr><td>Vyse</td><td>Страж</td><td>Средняя</td></tr>
+                <tr><td>Sova</td><td>Инициатор</td><td>Сложная</td></tr>
+                <tr><td>Breach</td><td>Инициатор</td><td>Средняя</td></tr>
+                <tr><td>Skye</td><td>Инициатор</td><td>Средняя</td></tr>
+                <tr><td>KAY/O</td><td>Инициатор</td><td>Сложная</td></tr>
+                <tr><td>Fade</td><td>Инициатор</td><td>Средняя</td></tr>
+                <tr><td>Gekko</td><td>Инициатор</td><td>Начальная</td></tr>
+                <tr><td>Tejo</td><td>Инициатор</td><td>Средняя</td></tr>
+                <tr><td>Brimstone</td><td>Контроллер</td><td>Начальная</td></tr>
+                <tr><td>Viper</td><td>Контроллер</td><td>Сложная</td></tr>
+                <tr><td>Omen</td><td>Контроллер</td><td>Средняя</td></tr>
+                <tr><td>Astra</td><td>Контроллер</td><td>Сложная</td></tr>
+                <tr><td>Harbor</td><td>Контроллер</td><td>Средняя</td></tr>
+                <tr><td>Clove</td><td>Контроллер</td><td>Средняя</td></tr>
+            </tbody>
+        </table>
+        <div class="note">✅ Итого: 8 дуэлистов, 6 стражей, 7 инициаторов, 6 контроллеров = 27 агентов.</div>
+    </div>
+
+    <!-- ТАБЛИЦА ОРУЖИЯ (оставлена как в прошлый раз) -->
+    <div class="card">
+        <h2>🔫 Полный арсенал оружия</h2>
+        <table>
+            <thead><tr><th>Название</th><th>Тип</th><th>Урон в голову</th><th>Урон в тело</th><th>Урон в ноги</th><th>Цена</th></tr></thead>
+            <tbody>
+                <tr><td>Classic</td><td>Пистолет</td><td>78</td><td>26</td><td>22</td><td>0</td></tr>
+                <tr><td>Shorty</td><td>Пистолет</td><td>36 (x3)</td><td>12 (x3)</td><td>10 (x3)</td><td>150</td></tr>
+                <tr><td>Frenzy</td><td>Пистолет</td><td>78</td><td>26</td><td>22</td><td>450</td></tr>
+                <tr><td>Ghost</td><td>Пистолет</td><td>105</td><td>30</td><td>25</td><td>500</td></tr>
+                <tr><td>Sheriff</td><td>Пистолет</td><td>160</td><td>55</td><td>47</td><td>800</td></tr>
+                <tr><td>Stinger</td><td>SMG</td><td>101</td><td>27</td><td>23</td><td>1100</td></tr>
+                <tr><td>Spectre</td><td>SMG</td><td>78</td><td>26</td><td>22</td><td>1600</td></tr>
+                <tr><td>Bulldog</td><td>Винтовка</td><td>116</td><td>38</td><td>32</td><td>2050</td></tr>
+                <tr><td>Guardian</td><td>Винтовка</td><td>195</td><td>65</td><td>55</td><td>2250</td></tr>
+                <tr><td>Phantom</td><td>Винтовка</td><td>156</td><td>39</td><td>33</td><td>2900</td></tr>
+                <tr><td>Vandal</td><td>Винтовка</td><td>160</td><td>40</td><td>34</td><td>2900</td></tr>
+                <tr><td>Marshal</td><td>Снайперская</td><td>202</td><td>101</td><td>85</td><td>950</td></tr>
+                <tr><td>Operator</td><td>Снайперская</td><td>255</td><td>150</td><td>127</td><td>4700</td></tr>
+                <tr><td>Ares</td><td>Пулемёт</td><td>72</td><td>28</td><td>24</td><td>1550</td></tr>
+                <tr><td>Odin</td><td>Пулемёт</td><td>95</td><td>38</td><td>32</td><td>3200</td></tr>
+                <tr><td>Bucky</td><td>Дробовик</td><td>40 (x5)</td><td>17 (x5)</td><td>14 (x5)</td><td>850</td></tr>
+                <tr><td>Judge</td><td>Дробовик</td><td>34 (x4)</td><td>17 (x4)</td><td>14 (x4)</td><td>1850</td></tr>
+            </tbody>
+        </table>
+        <div class="note">* Урон дробовиков указан за одну дробинку. Полный урон = кол-во дробинок × урон.</div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Valorant Analytics – данные актуальны на май 2026 (патч 10.0+)</p>
+    </div>
+</div>
+</body>
+</html>
